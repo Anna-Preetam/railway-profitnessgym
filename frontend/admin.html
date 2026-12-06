@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Google Sheets | Pro Fitness Gym</title>
+    <link rel="stylesheet" href="gym.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a class="admin-brand" href="gym.html" aria-label="Pro Fitness Gym home">
+                <img src="photos/logo.png" alt="Pro Fitness Gym">
+            </a>
+            <div class="admin-nav-account">
+                <span id="adminInfoDisplay">Administrator</span>
+                <button type="button" class="admin-logout" id="logoutButton">
+                    <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Log out
+                </button>
+            </div>
+        </nav>
+    </header>//tryyy//
+
+    <main class="admin-sheets-page">
+        <aside class="sheets-sidebar" aria-label="Google spreadsheet navigation">
+            <div class="sheets-sidebar-heading">
+                <div>
+                    <p class="sheets-eyebrow">ADMIN WORKSPACE</p>
+                    <h1>Your spreadsheets</h1>
+                </div>
+                <button type="button" class="icon-button" id="refreshSheetsButton"
+                    aria-label="Refresh spreadsheet list" title="Refresh spreadsheet list" hidden>
+                    <i class="fas fa-sync-alt" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <button type="button" class="create-spreadsheet-button" id="createSpreadsheetButton" hidden>
+                <i class="fas fa-plus" aria-hidden="true"></i> New spreadsheet
+            </button>
+            <p id="googleAccount" class="google-account" aria-live="polite"></p>
+            <p class="google-permissions-note">
+                Spreadsheets load automatically after Google admin sign-in. Email OTP and phone sign-ins do not grant Google Sheets access.
+            </p>
+
+            <label class="sr-only" for="spreadsheetSearch">Filter spreadsheets</label>
+            <input id="spreadsheetSearch" class="spreadsheet-search" type="search"
+                placeholder="Filter spreadsheets..." hidden>
+            <p id="spreadsheetListStatus" class="spreadsheet-list-status" aria-live="polite">
+                Sign in with Google to view spreadsheets.
+            </p>
+            <div id="spreadsheetList" class="spreadsheet-list" role="list"></div>
+            <button type="button" class="load-more-sheets" id="loadMoreSheetsButton" hidden>
+                Load more
+            </button>
+        </aside>
+
+        <section class="sheets-main" aria-label="Spreadsheet editor">
+            <div id="sheetsWelcome" class="sheets-welcome">
+                <div class="sheets-welcome-icon"><i class="fas fa-table" aria-hidden="true"></i></div>
+                <h2>Loading your spreadsheets</h2>
+                <p>Your latest spreadsheet opens automatically. Choose a different spreadsheet from the side panel at any time.</p>
+            </div>
+
+            <section id="spreadsheetWorkspace" class="spreadsheet-workspace" hidden>
+                <div class="spreadsheet-heading">
+                    <div class="spreadsheet-title-group">
+                        <p class="sheets-eyebrow">GOOGLE SHEETS</p>
+                        <h2 id="activeSpreadsheetTitle"></h2>
+                        <p id="activeSheetRange" class="active-sheet-range"></p>
+                    </div>
+                    <div class="spreadsheet-actions">
+                        <button type="button" class="spreadsheet-action" id="reloadSheetButton">
+                            <i class="fas fa-sync-alt" aria-hidden="true"></i> Reload
+                        </button>
+                        <button type="button" class="spreadsheet-action primary" id="saveSheetButton" disabled>
+                            <i class="fas fa-save" aria-hidden="true"></i> Save changes
+                        </button>
+                    </div>
+                </div>
+
+                <div id="sheetTabs" class="sheet-tabs" role="tablist" aria-label="Sheets in this spreadsheet"></div>
+                <div class="sheet-management-actions">
+                    <button type="button" class="spreadsheet-action" id="addSheetButton">
+                        <i class="fas fa-plus" aria-hidden="true"></i> Add sheet
+                    </button>
+                    <button type="button" class="spreadsheet-action" id="renameSheetButton">
+                        <i class="fas fa-pen" aria-hidden="true"></i> Rename
+                    </button>
+                    <button type="button" class="spreadsheet-action danger" id="deleteSheetButton">
+                        <i class="fas fa-trash" aria-hidden="true"></i> Delete sheet
+                    </button>
+                </div>
+
+                <div class="grid-navigation">
+                    <div class="grid-page-controls">
+                        <button type="button" class="spreadsheet-action" id="previousRowsButton" aria-label="Previous rows">
+                            <i class="fas fa-chevron-left" aria-hidden="true"></i> Rows
+                        </button>
+                        <span id="rowPageStatus" aria-live="polite"></span>
+                        <button type="button" class="spreadsheet-action" id="nextRowsButton" aria-label="Next rows">
+                            Rows <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="grid-page-controls">
+                        <button type="button" class="spreadsheet-action" id="previousColumnsButton" aria-label="Previous columns">
+                            <i class="fas fa-chevron-left" aria-hidden="true"></i> Columns
+                        </button>
+                        <span id="columnPageStatus" aria-live="polite"></span>
+                        <button type="button" class="spreadsheet-action" id="nextColumnsButton" aria-label="Next columns">
+                            Columns <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="grid-page-controls">
+                        <button type="button" class="spreadsheet-action" id="addRowsButton">
+                            <i class="fas fa-plus" aria-hidden="true"></i> Add 50 rows
+                        </button>
+                        <button type="button" class="spreadsheet-action" id="addColumnsButton">
+                            <i class="fas fa-plus" aria-hidden="true"></i> Add 10 columns
+                        </button>
+                    </div>
+                </div>
+
+                <div id="sheetGridStatus" class="sheet-grid-status" role="status" aria-live="polite"></div>
+                <div id="sheetGridContainer" class="sheet-grid-container"></div>
+            </section>
+
+            <div id="adminStatus" class="admin-status" role="status" aria-live="polite" hidden></div>
+        </section>
+    </main>
+
+    <script src="api-config.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,353 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@400..800&family=Oswald:wght@200..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* 🌟 GLOBAL RESET & BASE STYLES */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Baloo Bhai 2", sans-serif;
+  background: center/cover no-repeat;
+  color: #fff;
+}
+
+a {
+  text-decoration: none;
+  background: transparent;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* 🧭 NAVBAR STYLES */
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100px;
+  padding: 0 40px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(30, 30, 30, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+}
+
+nav img {
+  height: 70px;
+  width: auto;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  list-style: none;
+}
+
+.nav-links a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: hsl(223, 98%, 45%, 0.8);
+}
+
+.nav-links a:hover {
+  color: #5c5c5c;
+}
+
+/* Sign In Dropdown Styles */
+.signin-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.signin-dropdown > a {
+  cursor: pointer;
+}
+
+.signin-dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  background-color: rgba(30, 30, 30, 0.98);
+  min-width: 200px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.3);
+  z-index: 1002;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.signin-dropdown-content a {
+  color: hsl(223, 98%, 45%, 0.8);
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  border-bottom: 1px solid rgba(53, 189, 242, 0.2);
+  transition: background-color 0.3s ease;
+}
+
+.signin-dropdown-content a:last-child {
+  border-bottom: none;
+}
+
+.signin-dropdown-content a:hover {
+  background-color: rgba(53, 189, 242, 0.1);
+  color: hsl(223, 98%, 45%, 1);
+}
+
+.signin-dropdown.show .signin-dropdown-content {
+  display: block;
+}
+
+/* Hamburger Icon */
+.hamburger {
+  display: none;
+  font-size: 28px;
+  color: hsl(223, 98%, 45%, 0.8);
+  cursor: pointer;
+  z-index: 1001;
+}
+
+/* 🏁 PAGE HEADER */
+
+.page-header {
+  text-align: center;
+  padding: 125px 20px 20px;
+  background-color: hsl(223, 98%, 45%, 0.8);
+}
+
+.page-header h1 {
+  font-size: 3rem;
+  color: #fff;
+}
+
+.page-header p {
+  font-size: 1.2rem;
+  color: #272727;
+  margin-top: 10px;
+}
+
+/* 💪 SERVICES SECTION */
+
+.services-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  padding: 60px 20px;
+  background-color: rgba(226, 226, 227, 0.695);
+  background-attachment: fixed;
+}
+
+/* ----- Flip Card Container ----- */
+.flip-card {
+  background: transparent;
+  width: 280px;
+  height: 360px;
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* ----- Front & Back Faces ----- */
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+  backface-visibility: hidden;
+  text-align: center;
+}
+
+/* ----- Front Face ----- */
+.flip-card-front {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: hsl(223, 98%, 45%, 0.8);
+  padding: 30px 20px;
+}
+
+.flip-card-front i {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.flip-card-front h2 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+.flip-card-front p {
+  color: #5c5c5c;
+  font-size: 0.95rem;
+}
+
+/* ----- Back Face (with Image Overlay) ----- */
+.flip-card-back {
+  background: transparent;
+  transform: rotateY(180deg);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: box-shadow 0.3s ease;
+}
+
+.flip-card:hover .flip-card-back {
+  box-shadow: 0 0 25px rgba(53, 189, 242, 0.5);
+}
+
+/* ----- Image Overlay System ----- */
+.card-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+  filter: brightness(0.6);
+  transition: filter 0.3s ease;
+}
+
+ .card-image {
+  filter: brightness(1);
+}
+
+.card-overlay {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+}
+
+.card-overlay h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.card-overlay p {
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+/* ----- Button ----- */
+.card-btn {
+  padding: 10px 20px;
+  background: #fff;
+  color: hsl(223, 98%, 45%, 0.8);
+  border-radius: 25px;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.card-btn:hover {
+  background: #e2e2e2;
+  color: hsl(223, 98%, 45%, 0.8);
+}
+
+/* 🎯 CTA SECTION */
+
+.cta-section {
+  text-align: center;
+  background-color: rgba(226, 226, 227, 0.695);
+  padding: 50px 20px;
+  color: hsl(223, 98%, 45%, 0.8);
+}
+
+.cta-section h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.cta-btn {
+  color: hsl(223, 98%, 45%, 0.8);
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.cta-btn:hover {
+  background-color: hsl(223, 98%, 45%, 0.8);
+  color: #fff;
+}
+
+/* 📱 RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 100px;
+    right: -100%;
+    width: 250px;
+    height: calc(100vh - 100px);
+    background: rgba(30, 30, 30, 0.98);
+    flex-direction: column;
+    padding: 30px 20px;
+    transition: right 0.4s ease;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+  }
+
+  .nav-links.show {
+    right: 0;
+  }
+
+  .nav-links a {
+    width: 100%;
+    padding: 15px 10px;
+    border-bottom: 1px solid rgba(53, 189, 242, 0.2);
+    justify-content: flex-start;
+  }
+
+  .page-header h1 {
+    font-size: 2rem;
+  }
+
+  .cta-section h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  nav {
+    padding: 0 15px;
+  }
+
+  nav img {
+    height: 50px;
+  }
+}
