@@ -1,0 +1,9 @@
+.assetsignore
+.wrangler/
+node_modules/
+photos/hero1.MP4
+worker.js
+wrangler.toml
+CLOUDFLARE.md
+package.json
+package-lock.json

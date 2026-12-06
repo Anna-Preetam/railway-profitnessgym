@@ -3,6 +3,9 @@ main = "worker.js"
 compatibility_date = "2026-11-15"
 workers_dev = true
 
+[vars]
+BACKEND_API_URL = "https://railway-profitnessgym-production.up.railway.app"
+
 [assets]
 directory = "."
 binding = "ASSETS"
