@@ -1,26 +1,20 @@
-# Cloudflare Pages deployment
+# Cloudflare Workers deployment
 
-This folder is the Pages project root. It contains the static gym website and a Pages Function that proxies `/api/*` requests to the separately deployed Lambda API.
+This directory is the static asset root for the `railway-profitnessgym` Worker. The Worker serves the site and forwards `/api/*` requests to the Railway API, keeping browser authentication cookies same-origin.
 
-## Configure Pages
+## Deploy
 
-- Set the Pages project root directory to `frontend`.
-- Use the `None` framework preset, no build command, and `.` as the build output directory.
-- In **Settings > Variables and Secrets**, add `BACKEND_API_URL` for Production and Preview. Set it to the API Gateway base URL, including its stage when present, for example `https://example.execute-api.region.amazonaws.com/prod`. Do not append `/api`.
-- Keep API secrets on Lambda. The Pages proxy only needs the public API Gateway URL.
-- The `_routes.json` file limits Function execution to `/api` requests; static pages and assets are served directly by Pages.
+1. In Cloudflare, enable the `preco0011.workers.dev` subdomain for the account.
+2. From this directory, deploy with Wrangler:
 
-## Deploy with Wrangler
+   ```powershell
+   npx wrangler login
+   npx wrangler deploy
+   ```
 
-From this directory, authenticate once and deploy:
+3. In **Workers & Pages > railway-profitnessgym > Settings > Variables and Secrets**, add the production variable `BACKEND_API_URL` with the value `https://railway-profitnessgym-production.up.railway.app`. Do not add `/api` or a trailing path. Redeploy after changing variables if prompted.
+4. Confirm the Worker URL is `https://railway-profitnessgym.preco0011.workers.dev`.
 
-```powershell
-npx wrangler login
-npx wrangler pages deploy . --project-name pro-fitness-gym-pages
-```
+No frontend build command is needed. The Wrangler configuration deploys the static files as Worker assets and runs the Worker first for `/api` requests. Keep backend credentials only in Railway, never in Cloudflare or frontend files.
 
-Create the Pages project with the same name if it does not exist. You can also connect the repository to Pages with the settings above; Pages detects the `functions/` directory.
-
-The generated `../frontend-cloudflare.zip` contains the static assets and Function source, but dashboard drag-and-drop does not compile a `functions/` directory. Deploy the `frontend/` directory with Wrangler (or use Git integration) so the `/api/*` proxy is active.
-
-The site redirects `/` to `gym.html`. Its API requests stay same-origin through the Pages Function, preserving the Lambda session cookie without browser CORS configuration. Configure Lambda environment variables as described in `../backend/LAMBDA.md`.
+For local development, create a local `.dev.vars` file containing `BACKEND_API_URL=https://railway-profitnessgym-production.up.railway.app`; it is ignored by Git. Configure Railway environment variables as described in `../backend/RAILWAY.md`.

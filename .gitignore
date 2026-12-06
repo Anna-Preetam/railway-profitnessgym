@@ -1,15 +1,17 @@
-node_modules/
-# Environment variables
-.env
-.env.*
-!.env.example
-
 # Dependencies
 node_modules/
 
+# Environment variables and local Worker secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Local tooling and generated files
+.wrangler/
+.DS_Store
+*.zip
+
 # Logs
 *.log
-
-frontend-cloudflare.zip
-
-*.zip

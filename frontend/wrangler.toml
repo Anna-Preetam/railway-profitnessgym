@@ -1,3 +1,9 @@
-name = "pro-fitness-gym-pages"
+name = "railway-profitnessgym"
+main = "worker.js"
 compatibility_date = "2026-11-15"
-pages_build_output_dir = "."
+workers_dev = true
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = ["/api", "/api/*"]

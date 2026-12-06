@@ -2,13 +2,13 @@
   "name": "pro-fitness-gym-backend",
   "version": "1.0.0",
   "private": true,
-  "main": "lambda.js",
+  "main": "server.js",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js && node --check lambda.js"
+    "check": "node --check server.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -19,7 +19,6 @@
     "express-rate-limit": "^8.7.1",
     "google-auth-library": "^10.9.1",
     "mongoose": "^8.19.2",
-    "nodemailer": "^10.2.1",
-    "serverless-http": "^4.0.0"
+    "nodemailer": "^10.2.1"
   }
 }

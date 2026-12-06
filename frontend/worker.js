@@ -1,11 +1,14 @@
 function jsonResponse(status, message) {
   return new Response(JSON.stringify({ success: false, message }), {
     status,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store"
+    }
   });
 }
 
-export async function onRequest({ request, env }) {
+async function proxyApiRequest(request, env) {
   if (!env.BACKEND_API_URL) {
     return jsonResponse(503, "The backend API URL is not configured.");
   }
@@ -43,3 +46,13 @@ export async function onRequest({ request, env }) {
     return jsonResponse(502, "The backend API could not be reached.");
   }
 }
+
+export default {
+  fetch(request, env) {
+    const { pathname } = new URL(request.url);
+    if (pathname === "/api" || pathname.startsWith("/api/")) {
+      return proxyApiRequest(request, env);
+    }
+    return env.ASSETS.fetch(request);
+  }
+};
